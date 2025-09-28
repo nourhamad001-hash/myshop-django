@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{%  block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    .nav {
+      display: flex;          /* put links side by side */
+      gap: 20px;              /* space between them */
+      background-color: #333; /* dark background */
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .nav__links {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+
+    .nav__links:hover {
+      color: #ffcc00; 
+      border-bottom: 2px solid #ffcc00;
+    }
+    h1 {
+      padding: 20px;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      max-width: 100%;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .price {
+      color: #666;
+      margin: 5px 0 15px;
+      font-weight: bold;
+    }
+
+    .btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+
+  
+  <h1>Products</h1>
+
+  <div class="grid">
+    {% for x in pro %}
+    <a href="{% url 'product_posts' x.pk %}">
+      <div class="card">
+        
+  
+
+        <img src="{{ x.image.url }}" alt="{{ x.name }}">
+      
+        <h3>{{ x.name }}</h3>
+        <p class="price">${{ x.price }}</p>
+        <p class="price">${{ x.getvount }} counts</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    {% endfor %}
+      </a>
+  </div>
+<div class="d-flex flex-column align-items-center my-4">
+  <small class="text-muted mb-2">
+    Page {{ pro.number }} of {{ pro.paginator.num_pages }}
+  </small>
+
+ <nav aria-label="Products pages">
+  <ul class="pagination pagination-sm justify-content-center">
+
+    {# First #}
+    {% if pro.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1">« First</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link" aria-disabled="true">« First</span>
+      </li>
+    {% endif %}
+
+    {# Prev #}
+    {% if pro.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pro.previous_page_number }}">‹ Prev</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link" aria-disabled="true">‹ Prev</span>
+      </li>
+    {% endif %}
+
+    
+    {% if pro.paginator.get_elided_page_range %}
+      {% for num in  pro.paginator.page_range %}
+        {% if num == '…' %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% elif num == pro.number %}
+          <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      {% for num in pro.paginator.page_range %}
+        {% if num == pro.number %}
+          <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {# Next #}
+    {% if pro.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pro.next_page_number }}">Next ›</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link" aria-disabled="true">Next ›</span>
+      </li>
+    {% endif %}
+
+    {# Last #}
+    {% if pro.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ pro.paginator.num_pages }}">Last »</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link" aria-disabled="true">Last »</span>
+      </li>
+    {% endif %}
+
+  </ul>
+</nav>
+</div>
+
+</body>
+</html>
+{% endblock %}

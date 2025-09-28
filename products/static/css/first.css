@@ -1,0 +1,26 @@
+/* layout */
+body{margin:0;background:#f6f7fb;font-family:system-ui,Arial,sans-serif}
+.page{max-width:960px;margin:24px auto;padding:0 16px}
+.page__title{margin:8px 0 16px;color:#222}
+
+/* navbar */
+.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;
+     display:flex;align-items:center;justify-content:space-between;padding:10px 16px;z-index:10}
+.nav__brand{font-weight:700;text-decoration:none;color:#111}
+.nav__links{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+.nav__links a{text-decoration:none;color:#111;padding:8px 10px;border-radius:8px}
+.nav__links a:hover{background:#f2f3f7}
+
+/* card + form */
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;
+      box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.form input,.form textarea,.form select{
+  width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0 12px;
+  background:#fff
+}
+.form input[type="checkbox"]{width:auto;margin-right:8px}
+.form label{font-weight:600;color:#333;display:block;margin-top:8px}
+.form__actions{margin-top:8px}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}
+.btn--primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn--primary:hover{filter:brightness(.95)}

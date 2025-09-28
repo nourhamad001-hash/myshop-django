@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="pp-title">Product #{{ product.pk }} — {{ product.name }}</h2>
+
+{% for x in product.posts.all %}
+  <div class="pp-card">
+    <div class="pp-left">
+      <!-- static avatar -->
+      <img class="pp-avatar" src="{% static 'images/avatar.png.png' %}" alt="avatar">
+      <div class="pp-count">
+        Posts: {% if x.created_by %}{{ x.created_by.posts.count }}{% else %}0{% endif %}
+      </div>
+    </div>
+
+    <div class="pp-right">
+      <div class="pp-toprow">
+        <strong class="pp-username">
+          {% if x.created_by %}{{ x.created_by.username }}{% else %}Anonymous{% endif %}
+        </strong>
+        <span class="pp-time">{{ x.created_at|timesince }} ago</span>
+      </div>
+
+      <div class="pp-content">
+        {{ x.content|linebreaksbr }}
+      </div>
+
+      <div class="pp-actions">
+       
+          
+        <form method="get" action="{% url 'post_edit' x.id %}">
+            {% csrf_token %}
+            <button class="btn btn-warning btn-sm" >edit</button>
+          </form>
+          
+       
+
+         {% if user.is_authenticated  %}
+           <form method="post" action="{% url 'reply' %}">
+            {% csrf_token %}
+            <button class="btn btn-warning btn-sm" type="submit">reply</button>
+          </form>
+       
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <p class="pp-empty">No posts yet.</p>
+{% endfor %}
+
+<style>
+.pp-title{margin:14px 0 18px;font:700 22px/1.2 system-ui,arial}
+
+.pp-card{
+  display:flex; gap:14px; background:#fff;
+  border:1px solid #bfc5cc; border-radius:4px;
+  padding:12px 14px; margin-bottom:16px; max-width:900px;
+  box-shadow:0 0 0 1px #e7eaee inset;
+}
+
+.pp-left{width:88px; text-align:center}
+.pp-avatar{
+  width:56px; height:56px; border-radius:4px;
+  border:1px solid #cfd6dd; object-fit:cover;
+}
+.pp-count{font:12px/1.2 arial; color:#555; margin-top:8px}
+
+.pp-right{flex:1; min-width:0}
+.pp-toprow{
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin-bottom:6px
+}
+.pp-username{font:700 15px/1.1 arial}
+.pp-time{font:12px/1.1 arial; color:#777; white-space:nowrap}
+
+.pp-content{
+  font:14px/1.45 arial; color:#222; margin:4px 0 6px;
+  white-space:pre-wrap;
+}
+
+.pp-actions{margin-top:2px}
+.pp-btn-edit{
+  display:inline-block; padding:2px 12px; font:600 12px/22px arial;
+  color:#fff; background:#0b74ff; border-radius:12px; text-decoration:none;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.15);
+}
+.pp-btn-edit:hover{background:#0a63d8}
+
+.pp-empty{color:#666}
+</style>
+{% endblock %}

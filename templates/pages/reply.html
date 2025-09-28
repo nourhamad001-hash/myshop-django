@@ -1,0 +1,30 @@
+{% extends "base1.html" %}
+{% block title %} – Add Post{% endblock %}
+{% load widget_tweaks %}
+{% block content  %}
+
+  <form method="POST" enctype="multipart/form-data" class="card p-3" >
+    {% if user.is_authenticated %}
+   
+   
+    {% endif %}
+  {% csrf_token %}
+
+  {% for field in form %}
+    <div class="form-group mb-3">
+      {{ field.label_tag }}
+      {% if pf.is_bound and field.errors %}
+        {% render_field field class="form-control is-invalid" %}
+        <div class="invalid-feedback">{{ field.errors|striptags }}</div>
+      {% elif form.is_bound %}
+        {% render_field field class="form-control is-valid" %}
+      {% else %}
+        {% render_field field class="form-control" %}
+      {% endif %}
+    </div>
+  {% endfor %} 
+
+  <input type="submit" value="Save">
+</form>
+
+  {% endblock %}

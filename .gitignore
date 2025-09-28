@@ -1,0 +1,22 @@
+﻿# Python / Django
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log
+
+# Virtual env
+.venv/
+venv/
+
+# Django runtime
+staticfiles/
+media/
+*.sqlite3
+db.sqlite3
+
+# Secrets / env
+.env
+
+# IDE
+.vscode/
+.idea/
